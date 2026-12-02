@@ -19,6 +19,8 @@
       <input id="search" type="search" placeholder="Search skins or authors" autocomplete="off">
     </label>
 
+    <div class="auth" id="auth"></div>
+
     <div class="controls">
       <div class="group" role="group" aria-label="Sort by" id="filters">
         <button data-filter="name" aria-pressed="true">Name</button>
@@ -40,13 +42,40 @@
     <section class="grid" id="grid"></section>
   </main>
 
+  <dialog id="submit-dialog">
+    <form id="submit-form" class="sheet">
+      <h2>Submit a skin</h2>
+      <label>Skin name
+        <input name="name" required maxlength="40" autocomplete="off">
+      </label>
+      <label>Screenshots
+        <input name="images" type="file" accept="image/png,image/jpeg,image/webp" multiple required>
+        <small>1 to 6 images (PNG, JPG or WebP), up to 2 MB each. The first image is the cover.</small>
+      </label>
+      <label>Skin file
+        <input name="zip" type="file" accept=".zip,application/zip" required>
+        <small>A .zip file, up to 10 MB.</small>
+      </label>
+      <p class="form-note" id="submit-note">New skins appear on the site after they've been reviewed.</p>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="submit-cancel">Cancel</button>
+        <button type="submit" class="btn" id="submit-go">Submit skin</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
   <footer class="foot">
     <p>Skins for <a href="https://schulzcode.github.io/Y2Reborn/" target="_blank" rel="noopener">Y2Reborn</a> on the Innioasis Y2.</p>
     <p class="fine">This website is not affiliated with, endorsed by, or associated with Innioasis or the Y2Reborn team. All product names and trademarks belong to their respective owners.</p>
     <p class="fine">&copy; <span id="year">2026</span> reborn.skins. Skins remain the property of their respective authors.</p>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
