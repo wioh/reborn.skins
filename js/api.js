@@ -1,8 +1,8 @@
 // All backend calls live here. app.js never talks to Supabase directly.
 const API = (() => {
   const cfg = window.REBORN_CONFIG || {};
-  const live = Boolean(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && window.supabase);
-  const sb = live ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
+  const live = Boolean(cfg.SUPABASE_URL && cfg.SUPABASE_KEY && window.supabase);
+  const sb = live ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY) : null;
   const BUCKET = "skins";
   const EXT = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" };
 
